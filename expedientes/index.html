@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Los expedientes del mes | Archivo Crimiclave</title>
+<meta name="description" content="Cada mes, un caso nuevo de Crimiclave en tu correo. Gratis.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#001028;--yellow:#F8C800;--peach:#FED7AA;--line:#CDD0D4;--red:#8B0000}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--peach);font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;line-height:1.55}
+.page{max-width:720px;margin:0 auto;padding:28px 20px 40px}
+.brand{display:block;width:100%;height:auto;margin:0 auto 28px;border-radius:3px}
+.stamp{display:inline-block;border:2px solid #E05A5A;color:#E05A5A;padding:2px 12px;font:700 12px/1.6 'Courier New',monospace;letter-spacing:.14em;margin-bottom:16px}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.12;margin:0 0 14px;color:var(--yellow);font-weight:700}
+p{margin:0 0 14px;font-size:clamp(17px,2.6vw,20px)}
+b{color:#fff}
+ul{padding-left:22px;margin:0 0 22px}
+li{margin:6px 0;font-size:clamp(17px,2.6vw,20px);font-style:italic;font-weight:600}
+.card{border-top:1px solid var(--line);padding-top:24px;margin-top:8px}
+label.f{display:block;font-weight:600;color:var(--yellow);margin:0 0 6px;font-size:16px}
+input[type=email]{width:100%;height:50px;border:0;border-radius:8px;padding:0 14px;font:inherit;font-size:17px;background:#fff;color:#111}
+.consent{display:flex;gap:10px;align-items:flex-start;margin:14px 0 16px;font-size:14px;line-height:1.45;opacity:.95}
+.consent input{margin-top:3px;width:18px;height:18px;flex:none}
+.consent a{color:inherit;text-decoration:underline}
+button{width:100%;height:52px;border:0;border-radius:8px;background:var(--red);color:var(--yellow);font:700 18px Georgia,serif;cursor:pointer}
+button[disabled]{opacity:.6;cursor:default}
+.msg{margin-top:16px;font-size:16px}
+.msg.err{color:#ff9a9a}
+.done{display:none;border:2px solid var(--yellow);border-radius:8px;padding:20px;margin-top:8px}
+.done h2{margin:0 0 8px;color:var(--yellow);font-size:26px}
+.done p{margin:0;font-size:17px}
+.hp{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<main class="page">
+<img class="brand" src="cabecera.webp" alt="Crimiclave · Pasatiempos de misterio y lógica para adultos" width="1090" height="363">
+<span class="stamp">ARCHIVO CRIMICLAVE</span>
+<h1>Los expedientes del mes</h1>
+<p>Cada mes, un <b>caso nuevo</b> para resolver con papel y lápiz, directamente en tu correo.</p>
+<ul>
+<li>Un expediente completo cada mes, listo para imprimir</li>
+<li>Con las soluciones incluidas</li>
+<li>Gratis. Te das de baja cuando quieras</li>
+</ul>
+
+<div class="card" id="formBox">
+<form id="f" novalidate>
+<label class="f" for="email">Tu correo electrónico</label>
+<input id="email" type="email" name="email" autocomplete="email" inputmode="email" placeholder="tucorreo@ejemplo.com" required>
+<input class="hp" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="consent"><input type="checkbox" id="ok" required><span>Acepto recibir por correo los expedientes del mes y novedades de Archivo Crimiclave. Puedo darme de baja cuando quiera desde cualquier correo. Más información en la <a href="https://caso.legadoeditorial.es/privacidad.html" target="_blank" rel="noopener">política de privacidad</a>.</span></label>
+<button id="b" type="submit">Quiero los expedientes</button>
+<div class="msg" id="m" role="status" aria-live="polite"></div>
+</form>
+</div>
+
+<div class="done" id="done">
+<h2>Revisa tu correo</h2>
+<p>Te hemos enviado un mensaje para confirmar tu dirección. Pulsa el enlace que lleva y el primer expediente es tuyo. Si no lo ves, mira en spam o promociones.</p>
+</div>
+</main>
+<script>
+(function(){
+  var ACCOUNT="2657612", FORM="205743795566806139";
+  var f=document.getElementById("f"), m=document.getElementById("m"), b=document.getElementById("b");
+  var params=new URLSearchParams(location.search);
+  var origen="expedientes-"+(params.get("src")||"pdf");
+  f.addEventListener("submit",function(e){
+    e.preventDefault();
+    m.className="msg"; m.textContent="";
+    var email=document.getElementById("email").value.trim();
+    if(f.web.value){return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){m.className="msg err";m.textContent="Revisa el correo: no parece completo.";return;}
+    if(!document.getElementById("ok").checked){m.className="msg err";m.textContent="Marca la casilla para poder enviarte los expedientes.";return;}
+    b.disabled=true; b.textContent="Enviando…";
+    var fd=new FormData();
+    fd.append("fields[email]",email);
+    fd.append("ml-submit","1");
+    fd.append("anticsrf","true");
+    fetch("https://assets.mailerlite.com/jsonp/"+ACCOUNT+"/forms/"+FORM+"/subscribe",{method:"POST",body:fd,mode:"no-cors"})
+      .then(function(){
+        document.getElementById("formBox").style.display="none";
+        document.getElementById("done").style.display="block";
+      })
+      .catch(function(){
+        b.disabled=false; b.textContent="Quiero los expedientes";
+        m.className="msg err"; m.textContent="No se ha podido enviar. Inténtalo de nuevo en un momento.";
+      });
+  });
+})();
+</script>
+</body>
+</html>
