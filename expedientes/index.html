@@ -42,10 +42,10 @@ button[disabled]{opacity:.6;cursor:default}
 <img class="brand" src="cabecera.webp" alt="Crimiclave · Pasatiempos de misterio y lógica para adultos" width="1090" height="363">
 <span class="stamp">ARCHIVO CRIMICLAVE</span>
 <h1>Los expedientes del mes</h1>
-<p>Cada mes, un <b>caso nuevo</b> para resolver con papel y lápiz, directamente en tu correo.</p>
+<p>Cada mes, un <b>caso de asesinato nuevo</b> para resolver en el móvil o el ordenador. Te llega el enlace por correo.</p>
 <ul>
-<li>Un expediente completo cada mes, listo para imprimir</li>
-<li>Con las soluciones incluidas</li>
+<li>Una app interactiva: sopa de letras, mensaje cifrado, plano y acusación final</li>
+<li>Sin descargar ni imprimir nada</li>
 <li>Gratis. Te das de baja cuando quieras</li>
 </ul>
 
@@ -62,7 +62,7 @@ button[disabled]{opacity:.6;cursor:default}
 
 <div class="done" id="done">
 <h2>Revisa tu correo</h2>
-<p>Te hemos enviado un mensaje para confirmar tu dirección. Pulsa el enlace que lleva y el primer expediente es tuyo. Si no lo ves, mira en spam o promociones.</p>
+<p>Te hemos enviado un mensaje para confirmar tu dirección. Pulsa el enlace que lleva y recibirás el primer caso. Si no lo ves, mira en spam o promociones.</p>
 </div>
 </main>
 <script>
@@ -81,6 +81,7 @@ button[disabled]{opacity:.6;cursor:default}
     b.disabled=true; b.textContent="Enviando…";
     var fd=new FormData();
     fd.append("fields[email]",email);
+    fd.append("fields[origen]",origen);
     fd.append("ml-submit","1");
     fd.append("anticsrf","true");
     fetch("https://assets.mailerlite.com/jsonp/"+ACCOUNT+"/forms/"+FORM+"/subscribe",{method:"POST",body:fd,mode:"no-cors"})
