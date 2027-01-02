@@ -1,33 +1,43 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Foto de detectives · Crimiclave San Valentín</title>
-<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f7edd8;font-family:Georgia,serif;color:#2b1a14}main{max-width:440px;width:100%;margin:20px;padding:26px 20px;background:#fcf6e8;border:2px solid #9b1c2e;border-radius:18px;text-align:center}h1{margin:0 0 6px;color:#9b1c2e;font-size:26px}p{margin:0 0 16px;font-style:italic;color:#5e1224}canvas{width:100%;height:auto;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.2);display:none;margin:4px 0 14px}.btn{display:block;width:100%;box-sizing:border-box;padding:13px;margin-top:10px;font-size:16px;font-family:inherit;border:0;border-radius:10px;background:#9b1c2e;color:#fff;cursor:pointer}.btn.alt{background:#fff;color:#9b1c2e;border:2px solid #9b1c2e}#dl{display:none}small{display:block;margin-top:18px;color:#a08040;font-size:12px}</style></head>
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f7edd8;font-family:Georgia,serif;color:#2b1a14}main{max-width:440px;width:100%;margin:20px;padding:26px 20px;background:#fcf6e8;border:2px solid #9b1c2e;border-radius:18px;text-align:center}h1{margin:0 0 6px;color:#9b1c2e;font-size:26px}p{margin:0 0 16px;font-style:italic;color:#5e1224}canvas{width:100%;height:auto;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.2);margin:4px 0 14px}#txt input{width:100%;box-sizing:border-box;margin-top:8px;padding:11px;font-size:16px;font-family:inherit;border:2px solid #c9b98f;border-radius:10px;text-align:center;background:#fff}.btn{display:block;width:100%;box-sizing:border-box;padding:13px;margin-top:10px;font-size:16px;font-family:inherit;border:0;border-radius:10px;background:#9b1c2e;color:#fff;cursor:pointer}.btn.alt{background:#fff;color:#9b1c2e;border:2px solid #9b1c2e}small{display:block;margin-top:18px;color:#a08040;font-size:12px}</style></head>
 <body><main>
 <h1>Caso cerrado</h1><p>Poned vuestra foto de detectives dentro del marco de La Rosa Dorada.</p>
-<canvas id="c" width="1080" height="1080"></canvas>
+<canvas id="c" width="1080" height="1350"></canvas>
 <input id="f" type="file" accept="image/*" hidden>
 <button class="btn" id="pick">Elegir foto</button>
+<div id="txt"><input id="n1" placeholder="Detective A" maxlength="22"><input id="n2" placeholder="Detective B" maxlength="22"><input id="dt" placeholder="Fecha" maxlength="28"></div>
 <button class="btn" id="dl">Descargar mi foto de detectives</button>
 <small>La foto no sale de tu móvil: no se sube a ningún servidor.<br>Después súbela a Instagram y etiqueta a @archivocrimiclave. No cuentes la solución.</small>
 </main>
 <script>
-var cv=document.getElementById("c"),x=cv.getContext("2d"),S=1080;
-function frame(img){
- x.fillStyle="#f3e6c8";x.fillRect(0,0,S,S);
- var b=70,a=S-2*b;
- if(img){var w=img.width,h=img.height,s=Math.min(w,h),sx=(w-s)/2,sy=(h-s)/2;x.drawImage(img,sx,sy,s,s,b,b+34,a,a-68)}
- else{x.fillStyle="#fff";x.fillRect(b,b+34,a,a-68)}
- x.lineWidth=16;x.strokeStyle="#9b1c2e";x.strokeRect(8,8,S-16,S-16);
- x.lineWidth=4;x.strokeStyle="#c9a24b";x.strokeRect(30,30,S-60,S-60);
- x.fillStyle="#9b1c2e";x.textAlign="center";x.font="bold 34px Georgia,serif";x.fillText("CASO CERRADO · Detectives oficiales de La Rosa Dorada",S/2,84,S-140);
- x.font="italic 30px Georgia,serif";x.fillText("@archivocrimiclave",S/2,S-42);
- x.strokeStyle="#9b1c2e";x.lineWidth=4;x.beginPath();x.moveTo(52,110);x.bezierCurveTo(260,230,520,80,S-52,S-210);x.stroke();
- x.fillStyle="#9b1c2e";[[52,110],[S-52,S-210]].forEach(function(p){x.beginPath();x.arc(p[0],p[1],13,0,7);x.fill()});
- x.strokeStyle="#c9a24b";x.lineWidth=10;x.beginPath();x.arc(S-120,S-120,40,0,7);x.stroke();x.lineWidth=16;x.beginPath();x.moveTo(S-92,S-92);x.lineTo(S-50,S-50);x.stroke();
+var cv=document.getElementById("c"),x=cv.getContext("2d"),W=1080,H=1350,IMG=null;
+var d=new Date();document.getElementById("dt").value=d.toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric"});
+function draw(){
+ x.fillStyle="#f3e6c8";x.fillRect(0,0,W,H);
+ var px=100,py=130,ps=880;
+ if(IMG){var w=IMG.width,h=IMG.height,s=Math.min(w,h);x.drawImage(IMG,(w-s)/2,(h-s)/2,s,s,px,py,ps,ps)}
+ else{x.fillStyle="#fff";x.fillRect(px,py,ps,ps);x.fillStyle="#c9b98f";x.textAlign="center";x.font="italic 36px Georgia,serif";x.fillText("Vuestra foto de detectives",W/2,py+ps/2)}
+ x.lineWidth=16;x.strokeStyle="#9b1c2e";x.strokeRect(8,8,W-16,H-16);
+ x.lineWidth=4;x.strokeStyle="#c9a24b";x.strokeRect(30,30,W-60,H-60);
+ x.fillStyle="#9b1c2e";x.textAlign="center";x.font="bold 33px Georgia,serif";x.fillText("CASO CERRADO · Detectives oficiales de La Rosa Dorada",W/2,92,W-140);
+ // hilo rojo: solo por el margen, nunca sobre la foto
+ x.strokeStyle="#9b1c2e";x.lineWidth=4;x.beginPath();x.moveTo(62,118);x.bezierCurveTo(40,400,84,800,62,1028);x.bezierCurveTo(300,1062,780,1000,W-62,1030);x.stroke();
+ x.fillStyle="#9b1c2e";[[62,118],[62,1028],[W-62,1030]].forEach(function(p){x.beginPath();x.arc(p[0],p[1],13,0,7);x.fill()});
+ // nombres y fecha
+ var a=document.getElementById("n1").value.trim(),b=document.getElementById("n2").value.trim(),f=document.getElementById("dt").value.trim();
+ var nm=(a&&b)?a+" y "+b:(a||b||"");
+ x.fillStyle="#3b1420";x.font="bold 46px Georgia,serif";x.fillText(nm||"Detectives: ______________",W/2,1118,W-200);
+ x.font="italic 34px Georgia,serif";x.fillStyle="#5e1224";x.fillText(f,W/2,1170,W-200);
+ x.fillStyle="#9b1c2e";x.font="italic 32px Georgia,serif";x.fillText("@archivocrimiclave",W/2,1270);
+ x.strokeStyle="#c9a24b";x.lineWidth=10;x.beginPath();x.arc(W-130,1222,34,0,7);x.stroke();x.lineWidth=14;x.beginPath();x.moveTo(W-106,1246);x.lineTo(W-70,1282);x.stroke();
 }
+draw();
+["n1","n2","dt"].forEach(function(i){document.getElementById(i).oninput=draw});
 document.getElementById("pick").onclick=function(){document.getElementById("f").click()};
 document.getElementById("f").onchange=async function(e){
  var file=e.target.files[0];if(!file)return;
- var img;try{img=await createImageBitmap(file,{imageOrientation:"from-image"})}catch(err){
-  img=await new Promise(function(ok,ko){var i=new Image();i.onload=function(){ok(i)};i.onerror=ko;i.src=URL.createObjectURL(file)})}
- frame(img);cv.style.display="block";document.getElementById("dl").style.display="block";document.getElementById("pick").textContent="Cambiar foto";document.getElementById("pick").className="btn alt"};
+ try{IMG=await createImageBitmap(file,{imageOrientation:"from-image"})}catch(err){
+  IMG=await new Promise(function(ok,ko){var i=new Image();i.onload=function(){ok(i)};i.onerror=ko;i.src=URL.createObjectURL(file)})}
+ draw();document.getElementById("pick").textContent="Cambiar foto";document.getElementById("pick").className="btn alt"};
 document.getElementById("dl").onclick=function(){cv.toBlob(function(bl){var a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download="detectives-la-rosa-dorada.png";document.body.appendChild(a);a.click();a.remove()},"image/png")};
 </script></body></html>
