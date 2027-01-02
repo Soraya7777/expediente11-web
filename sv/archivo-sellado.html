@@ -1,0 +1,16 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>El archivo sellado · Crimiclave San Valentín</title>
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f7edd8;font-family:Georgia,serif;color:#2b1a14}main{max-width:440px;width:100%;margin:24px;padding:30px 24px;background:#fcf6e8;border:2px solid #9b1c2e;border-radius:18px;text-align:center}h1{margin:0 0 6px;color:#9b1c2e;font-size:28px}p{margin:0 0 18px;font-style:italic;color:#5e1224}input{width:100%;box-sizing:border-box;padding:12px;font-size:17px;border:2px solid #c9b98f;border-radius:10px;text-align:center;background:#fff;font-family:inherit}button{margin-top:12px;padding:12px 26px;font-size:16px;background:#9b1c2e;color:#fff;border:0;border-radius:10px;font-family:inherit}#m{min-height:22px;margin-top:12px;color:#9b1c2e;font-size:15px}video{width:100%;border-radius:10px;background:#000}small{display:block;margin-top:20px;color:#a08040;font-size:12px;letter-spacing:.06em}</style></head>
+<body><main>
+<div id="lock"><h1>El archivo sellado</h1><p>Solo se abre con la clave del caso: el sitio donde acabó el anillo y la hora del robo, juntos y sin espacios ni dos puntos.</p>
+<input id="k" type="text" autocomplete="off" autocapitalize="none" placeholder="Escribe la clave"><button id="b">Abrir</button><div id="m"></div></div>
+<div id="vid" hidden><h1>El archivo sellado</h1><p>La reconstrucción de la noche</p><video id="v" controls playsinline preload="none"></video></div>
+<small>CRIMICLAVE · SAN VALENTÍN</small></main>
+<script>
+var H="57fb177158a5d2c819771ff3bb0de315f83c776c2e20ba4e4f81b573a2ddeb73";
+function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"")}
+async function go(){var d=new TextEncoder().encode(norm(document.getElementById("k").value));
+ var h=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",d))).map(function(x){return x.toString(16).padStart(2,"0")}).join("");
+ if(h===H){document.getElementById("lock").hidden=true;document.getElementById("vid").hidden=false;var v=document.getElementById("v");v.src="/sv/archivo-sellado.mp4";v.load()}
+ else document.getElementById("m").textContent="Esa no es la clave. Revisad la meta-prueba del libro."}
+document.getElementById("b").onclick=go;document.getElementById("k").onkeydown=function(e){if(e.key==="Enter")go()};
+</script></body></html>
